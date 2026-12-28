@@ -84,7 +84,8 @@ export function classifyAddress(address: string): AddressClass {
 }
 
 function normalizeHostname(hostname: string): string {
-  return hostname.replace(/^\[|\]$/g, '').toLowerCase()
+  // Brackets off an IPv6 literal, and no trailing dot ("localhost." is localhost)
+  return hostname.replace(/^\[|\]$/g, '').replace(/\.$/, '').toLowerCase()
 }
 
 function isIpLiteral(hostname: string): boolean {

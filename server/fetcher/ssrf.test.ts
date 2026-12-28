@@ -45,6 +45,13 @@ describe('assertSafeUrl', () => {
       await expect(assertSafeUrl('http://myhost.local')).rejects.toThrow('private hostname')
     })
 
+    it.each(['http://localhost./', 'http://LOCALHOST./', 'http://myhost.local./', 'http://service.internal./'])(
+      'blocks %s (trailing dot)',
+      async (url) => {
+        await expect(assertSafeUrl(url)).rejects.toThrow('private hostname')
+      },
+    )
+
     it('blocks .internal suffix', async () => {
       await expect(assertSafeUrl('http://service.internal')).rejects.toThrow('private hostname')
     })
